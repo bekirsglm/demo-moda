@@ -32,13 +32,11 @@ const like=p=>'<button aria-label="'+(likes.has(p.id)?'Favorilerden çıkar':'Fa
 const secondPhotos=new Set([8,11,14])
 const alternate=p=>`<span class="art alt-photo alt${p.id}" aria-hidden="true"><img draggable="false" src="alt${p.id}.jpg" alt=""></span>`
 const sizes=['S','M','L']
-const detailPhoto=(p,i)=>`<span class="frame f${i}" aria-hidden="true">${art(p)}</span>`
 const card=p=>`<article class="card" data-id="${p.id}">
  <div class="card-photo">
   <a class="tile" href="${storePaths['urun-'+p.id]}" tabindex="-1" aria-hidden="true">
    ${art(p)}
-   <span class="card-angle">${secondPhotos.has(p.id)?alternate(p):detailPhoto(p,1)}</span>
-   <span class="card-angle">${detailPhoto(p,secondPhotos.has(p.id)?1:2)}</span>
+   ${secondPhotos.has(p.id)?`<span class="card-angle">${alternate(p)}</span>`:''}
   </a>
   ${badge(p)}${like(p)}
   ${p.soldOut?'':`<div class="fast-bag">
@@ -92,15 +90,13 @@ function addSize(button){
  closeFastMenus()
  putInBag(p,button.textContent,1)
 }
-function fitPhotos(container){
- for(const image of container.querySelectorAll('.art img')){
-  const size=()=>{
-   if(image.naturalHeight)image.parentElement.style.setProperty('--photo-ratio',image.naturalWidth/image.naturalHeight)
-  }
-  if(image.complete)size()
-  else image.addEventListener('load',size,{once:true})
+// Keep the face masks aligned with the rendered image, including thumbnails.
+document.addEventListener('load',event=>{
+ const img=event.target
+ if(img instanceof HTMLImageElement&&img.matches('.art > img')&&img.naturalHeight){
+  img.parentElement.style.setProperty('--photo-ratio',img.naturalWidth/img.naturalHeight)
  }
-}
+},true)
 function inspectProduct(button){
  const p=products.find(product=>product.id===Number(button.dataset.id))
  show('Hızlı İncele',`<div class="preview-media">
@@ -126,7 +122,6 @@ function inspectProduct(button){
     <a class="preview-details" href="${storePaths['urun-'+p.id]}">Ürün detaylarını incele <i class="bi bi-arrow-right" aria-hidden="true"></i></a>`}
   </div>
  </div>`,'preview')
- fitPhotos(content.querySelector('.preview-image'))
  const switches=content.querySelectorAll('.preview-switch button')
  switches.forEach((button,i)=>button.onclick=()=>{
   content.querySelector('.preview-image').classList.toggle('alternate',i===1)
@@ -376,7 +371,6 @@ function product(p){
  <div class="photoCol">
  <div class="gallery" role="group" aria-label="Ürün fotoğrafları">
   ${photos.map((photo,i)=>`<div class="frame f0 product-shot${i?' extra-shot':''}" role="group" aria-label="${p.title}, ${i+1}. fotoğraf">${photo}</div>`).join('')}
-  ${detailPhoto(p,1)}${detailPhoto(p,2)}
  </div>
  <div class="gallerynav">${photos.map((_,i)=>`<button aria-label="${i+1}. fotoğraf" aria-current="${i===0}" ${photos.length===1?'disabled':''}></button>`).join('')}</div>
  </div>
@@ -411,7 +405,6 @@ function product(p){
  bindCards()
  window.scrollTo({top:0,behavior:"instant"})
  const gallery=$('.gallery'),dots=main.querySelectorAll('.gallerynav button')
- fitPhotos(gallery)
  const crumb=$('.pd .crumb')
  const measureTrail=()=>{
   const gap=gallery.getBoundingClientRect().top-$('.pd').getBoundingClientRect().top
