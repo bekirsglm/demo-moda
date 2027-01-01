@@ -143,7 +143,8 @@ body:has(.pd) main{background:linear-gradient(#f8f8f8,white 70%)}
  .gallery{position:relative;display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;max-width:100%;overscroll-behavior-x:contain}
  .gallery .extra-shot{display:grid}
  .gallery .frame:not(.product-shot){display:none}
- .gallery .product-shot{min-width:0;scroll-snap-stop:always}
+ .gallery .product-shot{min-width:0;height:auto;aspect-ratio:9/16;scroll-snap-stop:always;container-type:size}
+ .gallery .product-shot .art img{max-height:100cqh;object-fit:contain}
  .frame,.frame.f2{display:grid;flex:0 0 100%;height:min(117vw,58svh);scroll-snap-align:center}
  .frame.f1 .p0{top:-8%}
  .gallerynav{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;z-index:2}
