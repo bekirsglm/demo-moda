@@ -76,16 +76,25 @@ header{height:var(--head);position:sticky;top:0;z-index:10;transition:background
 .steps button[aria-current=true]:before{background:white}.steps .play{position:absolute;left:100%;font-size:18px}
 .covers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:0;background:#fff}
 .covers .cover{width:100%;aspect-ratio:4/5;align-self:start}
-.catalog .tile{width:100%;aspect-ratio:9/16;align-self:start}
+.tile{width:100%;align-self:start}
 .cover{position:relative;display:block;overflow:hidden;background:#3f3d3d;isolation:isolate;color:#fff}
 .coverimage{position:absolute;inset:0;z-index:-2;background:#302f2d;--tone:.68}
 .tile,.card-angle{background:#fff}
 .review-photo,.finder .mini{background:#eee}
 :is(.coverimage,.tile,.card-angle,.review-photo,.finder .mini){container-type:size}
-:is(.coverimage,.tile,.card-angle,.review-photo,.finder .mini)>.art{
+:is(.coverimage,.review-photo,.finder .mini)>.art{
  position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(100%,calc(100cqh * var(--photo-ratio,.5625)));border-radius:0
 }
-:is(.coverimage,.tile,.card-angle,.review-photo,.finder .mini)>.art img{max-height:100cqh;object-fit:contain}
+:is(.coverimage,.review-photo,.finder .mini)>.art img{max-height:100cqh;object-fit:contain}
+/* Scale each card photo and its privacy masks as one layer. */
+:is(.tile,.card-angle)>.art{
+ position:absolute;left:50%;top:var(--focus-y,50%);translate:-50% calc(0% - var(--focus-y,50%));border-radius:0;
+ width:max(100%,calc(100cqh * var(--photo-ratio,.666667)));
+ aspect-ratio:var(--photo-ratio,2/3)
+}
+.tile>.art:is(.p8,.p14,.p15){--focus-y:100%}
+.tile>.art:is(.p3,.p19,.p22){--focus-y:0%}
+:is(.tile,.card-angle)>.art img{width:100%;height:100%;object-fit:cover}
 /* Clip only the blurred layer. The sharp photo and its privacy masks stay together. */
 .coverimage,.preview-image{overflow:hidden}
 :is(.coverimage,.preview-image,.product-shot,.review-photo,.finder .mini)::before{
