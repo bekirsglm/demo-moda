@@ -79,7 +79,8 @@ header{height:var(--head);position:sticky;top:0;z-index:10;transition:background
 .catalog .tile{width:100%;aspect-ratio:9/16;align-self:start}
 .cover{position:relative;display:block;overflow:hidden;background:#3f3d3d;isolation:isolate;color:#fff}
 .coverimage{position:absolute;inset:0;z-index:-2;background:#302f2d;--tone:.68}
-.card-angle,.review-photo,.finder .mini{background:#eee}
+.tile,.card-angle{background:#fff}
+.review-photo,.finder .mini{background:#eee}
 :is(.coverimage,.tile,.card-angle,.review-photo,.finder .mini){container-type:size}
 :is(.coverimage,.tile,.card-angle,.review-photo,.finder .mini)>.art{
  position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(100%,calc(100cqh * var(--photo-ratio,.5625)));border-radius:0
@@ -87,7 +88,7 @@ header{height:var(--head);position:sticky;top:0;z-index:10;transition:background
 :is(.coverimage,.tile,.card-angle,.review-photo,.finder .mini)>.art img{max-height:100cqh;object-fit:contain}
 /* Clip only the blurred layer. The sharp photo and its privacy masks stay together. */
 .coverimage,.preview-image{overflow:hidden}
-:is(.coverimage,.tile,.card-angle,.preview-image,.product-shot,.review-photo,.finder .mini)::before{
+:is(.coverimage,.preview-image,.product-shot,.review-photo,.finder .mini)::before{
  content:'';position:absolute;inset:-8%;pointer-events:none;
  background:var(--photo) center/100% 100% no-repeat;
  filter:blur(3.4cqw) saturate(var(--tone,.75))
@@ -95,11 +96,8 @@ header{height:var(--head);position:sticky;top:0;z-index:10;transition:background
 .preview-image.alternate::before{background-image:var(--other-photo)}
 @media(min-width:761px){.gallery .product-shot::before{content:none}}
 .cover .art img{filter:saturate(.68) contrast(.99)}
-:is(.coverimage,.tile,.card-angle)>.art{
- --blend:clamp(0px,50cqh - 50%,1.6%);
- mask-image:linear-gradient(transparent,#000 var(--blend),#000 calc(100% - var(--blend)),transparent)
-}
 .coverimage>.art{
+ --blend:clamp(0px,50cqh - 50%,1.6%);
  --blend-x:clamp(0px,50cqw - 50%,1.6%);
  mask-image:linear-gradient(to right,transparent,#000 var(--blend-x),#000 calc(100% - var(--blend-x)),transparent),
             linear-gradient(transparent,#000 var(--blend),#000 calc(100% - var(--blend)),transparent);

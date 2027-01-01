@@ -98,7 +98,7 @@ document.addEventListener('load',event=>{
  if(img instanceof HTMLImageElement&&img.matches('.art > img')&&img.naturalHeight){
   img.parentElement.style.setProperty('--photo-ratio',img.naturalWidth/img.naturalHeight)
   const slot=img.parentElement.parentElement
-  if(slot.matches('.coverimage,.tile,.card-angle,.product-shot,.preview-image,.review-photo,.finder .mini')){
+  if(slot.matches('.coverimage,.product-shot,.preview-image,.review-photo,.finder .mini')){
    const alternate=slot.matches('.preview-image')&&img.parentElement.classList.contains('alt-photo')
    slot.style.setProperty(alternate?'--other-photo':'--photo', 'url("'+img.currentSrc+'")')
   }
