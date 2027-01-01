@@ -2,29 +2,31 @@ const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog'),content=$(
 const symbols={menu:'list',heart:'heart',bag:'bag',chat:'whatsapp',ruler:'rulers',arrow:'chevron-right',close:'x-lg',search:'search',pause:'pause-fill',play:'play-fill'}
 function icon(k){return '<i class="bi bi-'+symbols[k]+'" aria-hidden="true"></i>'}
 document.querySelectorAll('[data-ico]').forEach(e=>e.innerHTML=icon(e.dataset.ico))
+const campaignPercent=10
+const lineCents=(price,quantity=1)=>Math.round(price*100)*quantity
 const products=[
  [0,'İthal Taşlı Abaya',12000,'Siyah','#222','abaya','Gövde ve kol boyunca gümüş tonlu taş işlemeler. Geniş kol kesimi ve ön yüzde boydan boya desen.'],
  [14,'Jakarlı İkili Takım',6719.20,'Ekru','#ede8dd','takim','Önü düğmeli jakarlı üst ve düz paça pantolondan oluşan iki parçalı takım.'],
  [1,'Taş İşlemeli Abaya',11700,'Zümrüt','#166249','abaya','Yakadan etek ucuna inen işlemeli bordür, geniş kol ve düz kesim.'],
  [8,'Katlı Uzun Elbise',8000,'Siyah','#222','elbise','Katlı etek, uzun kollu üst ve hareketli tül detayları.'],
  [2,'Düz Kesim Abaya',11700,'Lacivert','#192b58','abaya','Ön boyunca devam eden ince şerit ve omuzlarda kontrast işlemeler.'],
- [22,'Desenli Kaban',5800,'Siyah / Ekru','#3a3635','dis','İki renkli dokuma yüzey, geniş yakalı kesim ve önde düğmeli kapama.',{discount:20}],
+ [22,'Desenli Kaban',5800,'Siyah / Ekru','#3a3635','dis','İki renkli dokuma yüzey, geniş yakalı kesim ve önde düğmeli kapama.'],
  [11,'Desenli Trençkot',6000,'Çok renkli','#764185','dis','Renkli geometrik desen, uzun kol ve kemerli bel.',{soldOut:true}],
  [3,'İnci Detaylı Abaya',11700,'Siyah','#222','abaya','Omuzda ve kollarda küçük parlak detaylar, sade ön bant ve geniş kesim.'],
  [4,'İşlemeli Kırmızı Abaya',11700,'Kırmızı','#ac1b32','abaya','Ön ve kol boyunca taş işlemeler. Geniş kollu, uzun kesim.'],
  [15,'Düğmeli İkili Takım',6500,'Kahve','#56413c','takim','Önden düğmeli uzun üst ve geniş paça pantolon. Kollarda bağlama detayı.'],
  [19,'Kuşaklı Fırfırlı Elbise',6000,'Fuşya','#cf145c','elbise','Belden kuşaklı, uzun kollu elbise. Ön kısmı ve kolları fırfır detaylı.'],
  [21,'Volanlı Uzun Elbise',6000,'Kırmızı','#be1327','elbise','Uzun kollu, yuvarlak yakalı elbise. Ön yüzünde boydan boya volanlar.']
-].map(([id,title,listPrice,color,hex,type,desc,{discount=0,soldOut=false}={}])=>({
- id,title,listPrice,color,hex,type,desc,discount,soldOut,
- price:Math.round(listPrice*(100-discount))/100
+].map(([id,title,listPrice,color,hex,type,desc,{soldOut=false}={}])=>({
+ id,title,listPrice,color,hex,type,desc,soldOut,
+ price:Math.round(lineCents(listPrice)*(100-campaignPercent)/100)/100
 }))
 const categories={koleksiyon:'Tümü',abaya:'Abaya',elbise:'Elbise',takim:'Takım',dis:'Dış giyim'}
 const money=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2})+' TL'
 const badge=p=>p.soldOut?'<span class="product-tag unavailable">Tükendi</span>':
- p.discount?`<span class="product-tag discount">%${p.discount} İndirim</span>`:''
-const priceText=p=>p.discount?`<del>${money(p.listPrice)}</del> <b class="sale-price">${money(p.price)}</b>`:money(p.price)
-const priceBlock=p=>`<div class="price"><strong>${priceText(p)}</strong>${p.soldOut?'':`<span>Sepette <b>${money(Math.round(p.price*90)/100)}</b></span>`}</div>`
+ `<span class="product-tag discount">%${campaignPercent} İndirim</span>`
+const priceText=p=>`<del>${money(p.listPrice)}</del> <b class="sale-price">${money(p.price)}</b>`
+const priceBlock=p=>`<div class="price"><del>${money(p.listPrice)}</del><span>Sepette <b class="sale-price">${money(p.price)}</b></span></div>`
 const likes=new Set(),bag=[]
 let curr=products[0],selected=''
 const art=p=>'<span class="art p'+p.id+'"><img draggable="false" src="p'+p.id+'.jpg" alt="'+p.title+' · '+p.color+'"></span>'
@@ -95,6 +97,11 @@ document.addEventListener('load',event=>{
  const img=event.target
  if(img instanceof HTMLImageElement&&img.matches('.art > img')&&img.naturalHeight){
   img.parentElement.style.setProperty('--photo-ratio',img.naturalWidth/img.naturalHeight)
+  const slot=img.parentElement.parentElement
+  if(slot.matches('.coverimage,.tile,.card-angle,.product-shot,.preview-image,.review-photo,.finder .mini')){
+   const alternate=slot.matches('.preview-image')&&img.parentElement.classList.contains('alt-photo')
+   slot.style.setProperty(alternate?'--other-photo':'--photo', 'url("'+img.currentSrc+'")')
+  }
  }
 },true)
 function inspectProduct(button){
@@ -108,8 +115,8 @@ function inspectProduct(button){
   <div class="preview-scroll">
    <div class="preview-kind">${categories[p.type]}${like(p)}</div>
    <h3>${p.title}</h3>
-   <div class="price">${priceText(p)}</div>
-   ${p.soldOut?'':`<div class="preview-discount"><i class="bi bi-tag" aria-hidden="true"></i>Sepette %10 indirim<strong>${money(Math.round(p.price*90)/100)}</strong></div>`}
+   <div class="price">${p.soldOut?priceText(p):`<del>${money(p.listPrice)}</del>`}</div>
+   ${p.soldOut?'':`<div class="preview-discount"><i class="bi bi-tag" aria-hidden="true"></i>Sepette %${campaignPercent} indirim<strong>${money(p.price)}</strong></div>`}
    <div class="preview-color"><b>Renk</b><span style="--swatch:${p.hex}"></span>${p.color}</div>
    <p>${p.desc}</p>
   </div>
@@ -194,7 +201,7 @@ function home(route){
  document.body.classList.add('home')
  main.innerHTML=`<section class="showcase" aria-label="Sezon kampanyaları">
  <article class="panel festive active"><canvas width="660" height="520" aria-hidden="true"></canvas>
- <div class="copy"><p>Yıl sonu kampanyası</p><h1><span>Sepette</span> %10 indirim</h1><a class="shop" href="${storePaths.koleksiyon}">Alışverişe Başla</a></div></article>
+ <div class="copy"><p>Yıl sonu kampanyası</p><h1><span>Sepette</span> %${campaignPercent} indirim</h1><a class="shop" href="${storePaths.koleksiyon}">Alışverişe Başla</a></div></article>
  <article class="panel black" inert><div class="hero-photo" aria-hidden="true">${art(products.find(p=>p.id===0))}</div><div class="copy"><p>Yeni sezon</p><h2>Taş işlemeli abayalar</h2><a class="shop" href="${storePaths.abaya}">Koleksiyonu Keşfet</a></div></article>
  <article class="panel winter" inert><div class="hero-photo" aria-hidden="true">${art(products.find(p=>p.id===22))}</div><div class="copy"><p>Kış koleksiyonu</p><h2>Dış giyim</h2><a class="shop" href="${storePaths.dis}">Ürünleri İncele</a></div></article>
  <div class="slide-controls"><button class="prev" aria-label="Önceki görsel"><i class="bi bi-chevron-left"></i></button>
@@ -325,9 +332,9 @@ function mobilePurchaseBar(p){
 function syncPurchaseBar(){
  const bar=$('.purchase-bar')
  if(!bar)return
- const total=Math.round(curr.price*100)*units
+ const total=lineCents(curr.price,units)
  bar.querySelector('small').textContent=units===1?'Sepette':`Sepette · ${units} adet`
- bar.querySelector('.purchase-total strong').textContent=money((total-Math.round(total/10))/100)
+ bar.querySelector('.purchase-total strong').textContent=money(total/100)
  bar.querySelector('.purchase-size span').textContent=selected||'Beden'
  bar.querySelector('.purchase-size').setAttribute('aria-label',selected?'Bedeni değiştir, seçili beden '+selected:'Beden seç')
  bar.querySelectorAll('.purchase-options button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===selected))
@@ -487,7 +494,7 @@ function cartLine({p,s,n},i){
     <button data-action="changeQty" data-id="${i}" data-step="-1" aria-label="Adedi azalt" ${n===1?'disabled':''}>−</button>
     <span>${n}</span>
     <button data-action="changeQty" data-id="${i}" data-step="1" aria-label="Adedi artır">+</button>
-   </div><strong>${money(n*p.price)}</strong></div>
+   </div><strong>${money(lineCents(p.listPrice,n)/100)}</strong></div>
    <button class="cart-remove" data-action="del" data-id="${i}">Kaldır</button>
   </div></div>`
 }
@@ -509,18 +516,20 @@ function shippingMeter(total){
 }
 function cart(){
  countBag()
- const sum=bag.reduce((n,o)=>n+Math.round(o.p.price*100)*o.n,0),discount=Math.round(sum/10)
+ const sum=bag.reduce((n,o)=>n+lineCents(o.p.listPrice,o.n),0)
+ const total=bag.reduce((n,o)=>n+lineCents(o.p.price,o.n),0)
+ const discount=sum-total
  const previous=modal.open&&modal.classList.contains('cart-drawer')?content.querySelector('.shipping-track span'):null
  const from=previous?getComputedStyle(previous).width:'0px'
  const empty=`<div class="cart-empty">${icon('bag')}<h3>Sepetin henüz boş.</h3><a class="btn" href="${storePaths.koleksiyon}">Koleksiyonu keşfet</a></div>`
  const lines='<div class="cart-lines">'+bag.map(cartLine).join('')+'</div>'
  const totals=`<div class="cart-totals">
   <div class="row">Ara toplam <span>${money(sum/100)}</span></div>
-  <div class="row saving">Sepette %10 indirim <span>−${money(discount/100)}</span></div>
-  <div class="row cart-total" aria-live="polite">Toplam <span>${money((sum-discount)/100)}</span></div>
+  <div class="row saving">Sepette %${campaignPercent} indirim <span>−${money(discount/100)}</span></div>
+  <div class="row cart-total" aria-live="polite">Toplam <span>${money(total/100)}</span></div>
   ${btn('close','Alışverişe devam et')}
   <small>Örnek sepet · Ödeme alınmaz.</small></div>`
- show('Sepetim',shippingMeter(sum-discount)+(bag.length?lines+totals:empty),'cart-drawer')
+ show('Sepetim',shippingMeter(total)+(bag.length?lines+totals:empty),'cart-drawer')
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const fill=content.querySelector('.shipping-track span')
   fill.animate([{width:from},{width:fill.style.width}],{duration:420,easing:'cubic-bezier(.2,.8,.25,1)'})
@@ -538,7 +547,7 @@ function updateCart(button){
 }
 function quick(){
  if(!ready())return
- show('Sipariş özeti',item(curr)+'<p>'+selected+' beden · '+units+' adet</p><h3 class="row">İndirimli toplam <span>'+money(Math.round(curr.price*units*90)/100)+'</span></h3><p class="note">Örnek işlem · Ödeme alınmaz ve sipariş gönderilmez.</p>'+btn('close','Ürüne dön'))
+ show('Sipariş özeti',item(curr)+'<p>'+selected+' beden · '+units+' adet</p><h3 class="row">İndirimli toplam <span>'+money(lineCents(curr.price,units)/100)+'</span></h3><p class="note">Örnek işlem · Ödeme alınmaz ve sipariş gönderilmez.</p>'+btn('close','Ürüne dön'))
 }
 
 
