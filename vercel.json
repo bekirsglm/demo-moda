@@ -1,0 +1,88 @@
+{
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/tum-urunler",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/abaya",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/elbise",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/takim",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/dis-giyim",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/urun/ithal-tasli-abaya",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/urun/jakarli-ikili-takim",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/urun/tas-islemeli-abaya",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/urun/katli-uzun-elbise",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/urun/duz-kesim-abaya",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/urun/desenli-kaban",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/urun/desenli-trenckot",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/urun/inci-detayli-abaya",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/urun/islemeli-kirmizi-abaya",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/urun/dugmeli-ikili-takim",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/urun/kusakli-firfirli-elbise",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/urun/volanli-uzun-elbise",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ]
+}

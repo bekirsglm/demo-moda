@@ -1,0 +1,101 @@
+/* The announcement and navigation share a single scroll offset. */
+.promo{position:sticky;top:0;z-index:12}
+header{top:var(--bar)}
+html{scroll-padding-top:calc(var(--head) + var(--bar) + 14px)}
+#offer-tab{
+ position:fixed;z-index:7;top:54%;right:0;transform:translateY(-50%);width:45px;
+ display:flex;align-items:center;justify-content:center;gap:12px;flex-direction:column;
+ padding:19px 0;background:#171717;color:#fff;box-shadow:0 3px 18px #0002;
+ border-radius:10px 0 0 10px;border:1px solid #ffffff55;border-right:none;
+ transition:background .22s
+}
+#offer-tab span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:14px;letter-spacing:.012em;font-weight:600}
+#offer-tab i{font-size:20px}
+#offer-tab:hover{background:#912219}
+#offer-tab:focus-visible{outline-offset:-4px;outline:2px solid #fff}
+.showcase .prev{left:max(44px,3.4vw)}.showcase .next{right:max(44px,3.4vw)}
+#offer{
+ --silk:linear-gradient(90deg,#5f0004 0%,#b91010 7%,#df3a28 24%,#ff7460 39%,#d22316 53%,#910905 83%,#630200 97%,#da3025);
+ box-shadow:0 18px 85px #10070140;border:1px solid #fff8;width:min(455px,calc(100% - 34px));
+ max-height:92dvh;overflow:auto;padding:0;border-radius:19px;text-align:center;
+ background:radial-gradient(ellipse at 55% 25%,#fffdf6 12%,#f4ede5 44%,transparent 68%),linear-gradient(#ede5dd,#fff 80%);
+ color:#161514;overscroll-behavior:contain
+}
+#offer::backdrop{background:#0e0b0980;backdrop-filter:blur(5px)}
+#offer[open]{animation:offer-in .35s cubic-bezier(.16,.7,.25,1) both}
+#offer-close{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid #231c1733;display:grid;place-items:center;font-size:16px;z-index:3;background:#ffffff55}
+#offer-close:hover{background:white}
+.offer-brand{font-size:21px;letter-spacing:-.055em;font-weight:600;padding-top:26px}
+.gift-art{position:relative;width:min(78%,39dvh);aspect-ratio:1.22;margin:0 auto;container-type:inline-size;isolation:isolate;pointer-events:none}
+.gift-art>div,.glint,.gift-art i,.bow,.bow b{position:absolute}
+.ground{inset:83% 10% 5%;filter:blur(2.1cqw);background:radial-gradient(ellipse,#33130ab5,transparent 70%);transform:rotate(3deg)}
+.inside{inset:43% 24% 32% 12%;background:linear-gradient(180deg,#191514,#815847 72%,#d7a48a);clip-path:polygon(0 22%,36% 0,100% 18%,100% 88%,0 92%)}
+.gift-card{top:12%;left:17%;width:55%;height:48%;background:linear-gradient(128deg,#f7d6a9,#fffbef 45%,#efce9e);border:1px solid #b18a5d;border-radius:3cqw;box-shadow:0 2cqw 3cqw #2109003d;transform:rotate(-7deg);padding-top:3cqw;color:#25190e;animation:ticket-rise .72s cubic-bezier(.21,.83,.24,1.18) both}
+.gift-card:after{content:"";position:absolute;inset:1.4cqw;border:1px solid #a5763a77;border-radius:2cqw}
+.gift-card b{font-size:16cqw;display:block;letter-spacing:-.07em;line-height:1.23}
+.gift-card span{font-size:4.2cqw;font-weight:700;letter-spacing:.2em;padding-left:.2em}
+.front-face,.side-face{top:48%;left:12%;width:43%;height:42%;background:linear-gradient(125deg,#393837,#141414 70%,#080808);clip-path:polygon(0 0,100% 14%,100% 100%,2% 84%);filter:drop-shadow(0 1px #fff)}
+.front-face:after,.side-face:after,.lid:before{position:absolute;content:"";inset:0 39%;background:var(--silk);box-shadow:0 0 5px #0008}
+.side-face{left:54.8%;width:21.2%;background:linear-gradient(145deg,#0b0a0a 32%,#393534);clip-path:polygon(0 14%,100% -2%,98% 77%,0 100%)}
+.side-face:after{inset:0 36%;filter:brightness(.76)}
+.lid{top:42%;left:75%;width:9%;height:48%;background:linear-gradient(90deg,#141414,#353432 18%,#151515 21%,#080808);transform:rotate(-16deg);box-shadow:1.7cqw 1cqw 1.7cqw #23120025;border-radius:.5cqw}
+.lid:before{inset:40% 0;background:linear-gradient(0deg,#700000,#e1422a,#ac0c04)}
+.bow{inset:36% -60% 34% 48%;transform:rotate(-5deg)}
+.bow i{width:138%;height:133%;bottom:58%;left:-14%;border-radius:86% 48% 74% 0;background:linear-gradient(110deg,#6e0101,#df271b 30%,#ffa693 49%,#e83724 63%,#6e0201 99%);transform-origin:5% 95%;transform:rotate(-14deg);box-shadow:0 1px 2px #0002}
+.bow i:before{content:'';position:absolute;inset:7% 31% 4% 8%;border-radius:90% 48% 90% 0;background:linear-gradient(125deg,#360000,#810100 65%,#eb4032)}
+.bow i+i{transform:rotate(86deg) scale(.88);filter:brightness(.89)}
+.bow b{inset:25% 32% 25% 0;background:var(--silk);border-radius:30%;transform:rotate(-37deg);box-shadow:0 1px 5px #37000080}
+.glint{background:#b07434;width:4%;aspect-ratio:1;clip-path:polygon(50% 0,62% 39%,100% 50%,62% 61%,50% 100%,38% 61%,0 50%,38% 39%)}
+.g1{top:32%;left:6%}.g2{top:17%;right:16%;width:6%}.g3{top:25%;right:12%;width:2.7%}
+.offer-copy{padding:0 8% 8%}
+.offer-copy h2{font-size:clamp(22px,6.2vw,32px);letter-spacing:-.05em;font-weight:700}
+.offer-copy p{margin:11px auto 24px;max-width:29ch;font-size:15px;line-height:1.55;color:#534f49}
+#offer-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:53px;font-weight:600;color:white;background:#121212;border-radius:8px;font-size:15px;transition:background .2s}
+#offer-go:hover{background:#333}#offer-go i{font-size:18px}
+@keyframes ticket-rise{0%{opacity:0;transform:translateY(75%) rotate(3deg)}26%{opacity:1}100%{transform:rotate(-7deg)}}
+@keyframes offer-in{from{opacity:0;transform:translateY(13px) scale(.97)}to{opacity:1;transform:none}}
+@media(max-width:1000px){
+ #offer-tab{width:34px;gap:8px;padding:14px 0}
+ #offer-tab span{font-size:12px}#offer-tab i{font-size:17px}
+ .showcase .next,.showcase .prev{top:auto;bottom:18px;transform:none;height:40px;width:36px;font-size:19px}
+ .showcase .prev{left:calc(50% - 125px)}.showcase .next{right:calc(50% - 142px)}
+}
+@media(max-width:760px){
+ #offer-tab{width:31px;top:52%;padding:13px 0;border-radius:8px 0 0 8px}
+ .showcase .next,.showcase .prev{bottom:7px}
+ .showcase .prev{left:calc(50% - 99px)}.showcase .next{right:calc(50% - 116px)}
+ .contact.over-detail>button,#offer-tab.over-detail{visibility:hidden;pointer-events:none}
+ .contact.over-detail{pointer-events:none}
+ .contact.over-detail #wa-card{pointer-events:auto;bottom:0}
+ .coverline{right:11%}.foot,#newsletter{padding-right:26px}
+ .offer-brand{font-size:19px;padding-top:21px}.offer-copy p{font-size:14px}.offer-copy h2{font-size:24px}
+ #offer-close{top:10px;right:10px;width:35px;height:35px}
+}
+@media(max-height:510px){
+ #offer-tab{width:35px;height:42px;padding:0;top:60%}#offer-tab span{display:none}
+ #offer[open]{display:grid;grid-template-columns:42% 58%;align-items:center;width:min(650px,93vw);padding:32px 12px 24px}
+ .offer-brand{display:none}.gift-art{width:100%}.offer-copy{padding:16px 8px 0}.offer-copy p{margin:9px auto 13px;font-size:13px}
+ .offer-copy h2{font-size:21px}#offer-go{height:43px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){#offer[open],.gift-card{animation:none}}
+
+dialog.mobile-nav{
+ margin:0;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;overflow:hidden;
+ padding:0;border:0;border-radius:0;box-shadow:none;background:#fff;color:#181818;
+ --gutter:clamp(21px,5.4vw,48px)
+}
+dialog.mobile-nav[open]{display:flex;flex-direction:column;animation:menu-arrive .34s cubic-bezier(.16,.8,.2,1) both}
+dialog.mobile-nav[open].leaving{animation:menu-leave .23s ease-in both}
+.mobile-nav .bar{padding:max(13px,env(safe-area-inset-top)) var(--gutter) 13px;margin:0}
+.mobile-nav .bar h2{font-size:21px;letter-spacing:-.06em}
+.mobile-nav .bar button{width:44px;height:44px;margin-right:-11px}
+.mobile-nav #content{flex:1;overflow-y:auto;padding:12px var(--gutter) max(24px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+.mobile-nav .option{font-size:17px;letter-spacing:-.025em;min-height:62px;font-weight:600;border-color:#ededed}
+.mobile-nav .option i{font-size:14px;color:#515151}
+.mobile-nav #content>button{font-size:15px;color:#555;border:none;font-weight:400}
+@keyframes menu-arrive{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes menu-leave{from{transform:none}to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){dialog.mobile-nav[open]{animation:none}}
+.gift-card{top:9.5%}
+@media(min-width:761px) and (max-width:1100px){.black:after{background:linear-gradient(#0008,#0006 48%,#111 70%)}}
+
