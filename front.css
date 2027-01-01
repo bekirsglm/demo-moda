@@ -40,16 +40,18 @@ header{height:var(--head);position:sticky;top:0;z-index:10;transition:background
 @media(min-width:761px){
  .showcase{aspect-ratio:auto;height:calc(100vh - var(--bar));height:calc(100dvh - var(--bar));container-type:size}
  .showcase .hero-photo>.art{top:42%;translate:-50% -42%;width:100%;min-width:86cqh;height:auto}
- .showcase .winter .hero-photo>.art{min-width:61cqh}
+ /* Keep the masked top 8% outside the campaign banner, including portrait tablets. */
+ .showcase .winter .hero-photo>.art{min-width:68cqh;translate:-50% min(-42%,calc(-9% - 42cqh))}
  .showcase .hero-photo>.art img{width:100%;height:auto}
  .showcase .copy{transform:none}
 }
 @media(max-width:760px){
+ .showcase .winter .hero-photo>.art{height:111%;translate:-50% -9%}
  .copy,.slide-controls{position:sticky;top:var(--bar);height:var(--view)}
 }
 .slide-controls{z-index:2;pointer-events:none}
 .slide-controls button{pointer-events:auto}
-.winter:after{background:#08070473}
+.winter:after{background:linear-gradient(#080704a8,#08070473 24%)}
 .copy{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--head) 4vw 48px;transition:transform .8s ease;transform:translateY(14px)}
 .active .copy{transform:none}
 .copy p{font-size:clamp(13px,1.28vw,23px);font-weight:400;letter-spacing:.21em;text-transform:uppercase;margin-bottom:22px}
@@ -508,7 +510,11 @@ dialog.preview{
  .preview .bar{padding:max(4px,env(safe-area-inset-top)) var(--inset) 4px}
  .preview #content{display:block;overflow-y:auto;overscroll-behavior:contain}
  .preview-media{height:clamp(200px,38dvh,480px);background:#f5f4f2}
- .preview-image .art{width:min(100%,var(--photo-width,56.3cqh))}
+ .catalog .tile{container-type:size}
+ .catalog .tile>.art{top:50%;translate:-50% -50%;width:100%;height:auto}
+ .catalog .tile>.art img{width:100%;height:auto;max-height:100cqh;object-fit:contain}
+ .preview-image .art{width:min(100%,calc(100cqh * var(--photo-ratio,.5625)))}
+ .preview-image .art img{max-height:100cqh;object-fit:contain}
  .preview-info{display:block;padding:13px var(--inset) max(18px,env(safe-area-inset-bottom));overflow:visible}
  .preview-kind{font-size:11px}
  .preview-kind .like{height:34px;width:34px}

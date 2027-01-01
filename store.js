@@ -92,6 +92,15 @@ function addSize(button){
  closeFastMenus()
  putInBag(p,button.textContent,1)
 }
+function fitPhotos(container){
+ for(const image of container.querySelectorAll('.art img')){
+  const size=()=>{
+   if(image.naturalHeight)image.parentElement.style.setProperty('--photo-ratio',image.naturalWidth/image.naturalHeight)
+  }
+  if(image.complete)size()
+  else image.addEventListener('load',size,{once:true})
+ }
+}
 function inspectProduct(button){
  const p=products.find(product=>product.id===Number(button.dataset.id))
  show('Hızlı İncele',`<div class="preview-media">
@@ -117,6 +126,7 @@ function inspectProduct(button){
     <a class="preview-details" href="${storePaths['urun-'+p.id]}">Ürün detaylarını incele <i class="bi bi-arrow-right" aria-hidden="true"></i></a>`}
   </div>
  </div>`,'preview')
+ fitPhotos(content.querySelector('.preview-image'))
  const switches=content.querySelectorAll('.preview-switch button')
  switches.forEach((button,i)=>button.onclick=()=>{
   content.querySelector('.preview-image').classList.toggle('alternate',i===1)
@@ -327,7 +337,7 @@ function syncPurchaseBar(){
  bar.querySelector('.purchase-size').setAttribute('aria-label',selected?'Bedeni değiştir, seçili beden '+selected:'Beden seç')
  bar.querySelectorAll('.purchase-options button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===selected))
 }
-let purchaseObserver
+let purchaseObserver,trailObserver
 function bindPurchaseBar(){
  const bar=$('.purchase-bar')
  if(!bar)return
@@ -401,6 +411,15 @@ function product(p){
  bindCards()
  window.scrollTo({top:0,behavior:"instant"})
  const gallery=$('.gallery'),dots=main.querySelectorAll('.gallerynav button')
+ fitPhotos(gallery)
+ const crumb=$('.pd .crumb')
+ const measureTrail=()=>{
+  const gap=gallery.getBoundingClientRect().top-$('.pd').getBoundingClientRect().top
+  gallery.style.setProperty('--trail',Math.ceil(gap)+'px')
+ }
+ trailObserver=new ResizeObserver(measureTrail)
+ trailObserver.observe(crumb)
+ measureTrail()
  if(dots.length>1){
   const step=()=>gallery.querySelector('.extra-shot').offsetLeft
   dots.forEach((dot,i)=>dot.onclick=()=>gallery.scrollTo({left:i*step(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'}))
@@ -547,6 +566,7 @@ function transitionPage(){
 }
 function render(){
  purchaseObserver?.disconnect()
+ trailObserver?.disconnect()
  closeChat()
  if($('#offer').open)$('#offer').close()
  stopBag();clearInterval(carousel);document.body.classList.remove('home');modal.close();requestAnimationFrame(onScroll)
