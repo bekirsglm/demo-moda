@@ -101,8 +101,8 @@ body:has(.pd) main{background:linear-gradient(#f8f8f8,white 70%)}
 @media(max-width:760px){
  .related.catalog{--shown:2;padding:20px 0 38px}
  #related-track .rail-end{--safe-right:21px}
- #related-track .rail-start>:is(.inspect,a){padding-left:30px}
- #related-track .rail-end>:is(.inspect,a){padding-right:20px}
+  #related-track .rail-start>a{padding-left:30px}
+  #related-track .rail-end>a{padding-right:20px}
  .related-head{width:auto;margin:0 42px 15px 54px}
  .related-head h2{font-size:clamp(16px,5.1vw,22px);letter-spacing:-.04em}
  .related-nav{gap:5px}

@@ -42,7 +42,7 @@ const card=p=>`<article class="card" data-id="${p.id}">
   </a>
   ${badge(p)}${like(p)}
   ${p.soldOut?'':`<div class="fast-bag">
-   <button class="fast-toggle" aria-label="Sepete ekle · ${p.title}" aria-expanded="false" aria-controls="fast-${p.id}"><i class="bi bi-bag-plus" aria-hidden="true"></i></button>
+   <button class="fast-toggle" aria-label="Sepete ekle · ${p.title}" aria-expanded="false" aria-controls="fast-${p.id}"><i class="bi bi-bag-plus" aria-hidden="true"></i><span>Sepete Ekle</span></button>
    <div id="fast-${p.id}" class="fast-panel" hidden>
     <div role="group" aria-label="Beden seç ve sepete ekle">
      <b>Beden seç</b>
@@ -53,7 +53,10 @@ const card=p=>`<article class="card" data-id="${p.id}">
  </div>
  <a href="${storePaths['urun-'+p.id]}"><h3>${p.title}</h3><p>${priceText(p)}</p></a>
  <button class="inspect" data-action="inspect" data-id="${p.id}" aria-haspopup="dialog" aria-label="Ürünü Hızlıca İncele · ${p.title}">Ürünü Hızlıca İncele</button>
+ ${p.soldOut?'<button class="card-sold-out" disabled>Tükendi</button>':''}
 </article>`
+const mobileCards=matchMedia('(max-width:760px)')
+mobileCards.addEventListener('change',()=>closeFastMenus())
 function setFastMenu(box,open){
  box.querySelector('.fast-panel').hidden=!open
  box.querySelector('.fast-toggle').setAttribute('aria-expanded',String(open))
@@ -70,12 +73,12 @@ function bindCards(){
   card.onpointerleave=()=>card.classList.remove('mouse-over')
   if(!box)continue
   const toggle=box.querySelector('.fast-toggle')
-  box.onpointerenter=e=>{if(e.pointerType==='mouse')setFastMenu(box,true)}
+  box.onpointerenter=e=>{if(!mobileCards.matches&&e.pointerType==='mouse')setFastMenu(box,true)}
   box.onpointerleave=e=>{
-   if(e.pointerType==='mouse'&&!box.querySelector(':focus-visible'))setFastMenu(box,false)
+   if(!mobileCards.matches&&e.pointerType==='mouse'&&!box.querySelector(':focus-visible'))setFastMenu(box,false)
   }
   toggle.onclick=e=>{
-   const isMouse=e.pointerType==='mouse'&&e.detail>0
+   const isMouse=!mobileCards.matches&&e.pointerType==='mouse'&&e.detail>0
    setFastMenu(box,isMouse||toggle.getAttribute('aria-expanded')!=='true')
   }
   box.onfocusout=e=>{if(!box.contains(e.relatedTarget))setFastMenu(box,false)}
